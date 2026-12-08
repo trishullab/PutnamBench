@@ -583,6 +583,6 @@
         },
         "size": 27,
         "condensed-compute-budget": "pass@4, up to 2M generated tokens per attempt",
-        "note": "Reported 665/672 Lean problems solved with answers supplied where applicable, including 662 on the first attempt. Evaluated on PutnamBench commit a635813 with Lean and Mathlib v4.34.0. Six statements were adapted for Mathlib compatibility. The 27B model weights, training data and evaluation harness are public."
+        "note": "Reported 665/672 Lean problems solved with answers supplied where applicable, including 662 on the first attempt. Evaluated on PutnamBench commit a635813 with Lean and Mathlib v4.34.0. Seven problems remained unsolved after four attempts each (1986 A4, 1993 B6, 2004 B6, 2019 A4, 2021 A6, 2022 B6, 2025 A5). All six problems with statements adapted for Mathlib compatibility were solved. The adaptations opened Classical (1966 A4), updated polynomial coefficient notation (1971 A4, 1987 A4), and switched to List.IsChain (2021 A1, 2022 A5, 2025 A3), prepending the initial state for 2025 A3. The 27B model weights, training data and evaluation harness are public."
     }
 }
