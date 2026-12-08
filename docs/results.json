@@ -573,5 +573,16 @@
         "size": 0,
         "condensed-compute-budget": "$45/task",
         "note": "Eight Rocq proofs reported by Yaqub Ali using Fable 5.1 Max: 1962 A2, A4, A5, A6, B2, B5, B6, and 1963 A2. Five use existing statements; 1962 A2, A6, and B5 use corrected formalizations documented in issue #358. Rocq 9.1.0, MathComp 2.5, MathComp-Analysis 1.16.0, Coquelicot 3.4.4; benchmark baseline 4dbe26ef21563af851eedaeb82d936fe1f94fc52; reviewed proof commit f82e7770f18883b05d26eba33089c9d39844ca02. Public proof files and verification workflow."
+    },
+    "Goedel-Prover-V3": {
+        "link": "https://princeton-pli.github.io/Goedel-Prover-V3/",
+        "date-added": "2026-12-08",
+        "open-data": "FULL",
+        "num-solved": {
+            "lean-wsolution": 665
+        },
+        "size": 27,
+        "condensed-compute-budget": "pass@4, up to 2M generated tokens per attempt",
+        "note": "Reported 665/672 Lean problems solved with answers supplied where applicable, including 662 on the first attempt. Evaluated on PutnamBench commit a635813 with Lean and Mathlib v4.34.0. Six statements were adapted for Mathlib compatibility. The 27B model weights, training data and evaluation harness are public."
     }
 }
