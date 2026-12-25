@@ -595,5 +595,16 @@
         "size": 27,
         "condensed-compute-budget": "pass@4, up to 2M generated tokens per attempt",
         "note": "Reported 665/672 Lean problems solved with answers supplied where applicable, including 662 on the first attempt. Evaluated on PutnamBench commit a635813 with Lean and Mathlib v4.34.0. Seven problems remained unsolved after four attempts each (1986 A4, 1993 B6, 2004 B6, 2019 A4, 2021 A6, 2022 B6, 2025 A5). All six problems with statements adapted for Mathlib compatibility were solved. The adaptations opened Classical (1966 A4), updated polynomial coefficient notation (1971 A4, 1987 A4), and switched to List.IsChain (2021 A1, 2022 A5, 2025 A3), prepending the initial state for 2025 A3. The 27B model weights, training data and evaluation harness are public."
+    },
+    "Zenkit Labs (b3e-math v3.6)": {
+        "link": "https://github.com/weiyangzen/putnambench-agent",
+        "date-added": "2026-12-25",
+        "open-data": "PARTIAL",
+        "num-solved": {
+            "lean-nosolution": 672
+        },
+        "size": 0,
+        "condensed-compute-budget": "Mean $0.43/problem Standard Paid (total $291.50; Batch/Off-Peak 0.5x mean $0.24/problem, total $161.64)",
+        "note": "Zenkit Labs (led by Weiyang Wang / weiyangzen): 672/672 (100.0%) Lean problems solved in no-answer mode (246 answer-placeholder, 426 proof-only) on PutnamBench commit 5fb50bbcdc24954889e571005dee91c199384360 (Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474) with ZERO statement or formalization edits (bench_clean_after=true). All upstream `-- <answer>` comments were programmatically stripped before prover input; zero external proof retrieval; strictly standard Lean axioms {propext, Classical.choice, Quot.sound} across all 672 proofs. Uses the open-source b3e-math v3.6 6-pillar closed-loop harness (PROVE_LAW sha256=73d9bb5359a2, Lean 4.33.1 pitfall card sha256=65c6767b9035, and static 792-token universal mathematics taxonomy x4s_catcore_prior.md sha256=2652bcbe8a16 containing zero benchmark IDs or answers) with domain pre-clustering (7 Mathlib domains x Easy->Hard bands), per-batch generic Mathlib v4.33.1 API distillation, and parallel 4-branch orthogonal skeleton early-kill across pure public APIs (DeepSeek V4 Flash/Pro -> Gemini 4 Neon -> DeepSeek Flash closer -> Gemini 4 Carbon surgical closer; DeepSeek closed 317/672 [47.2%, 258/672 zero-Gemini solo] for $31.79; Carbon invoked on only 34/672 [5.1%]). Independently post-audited by freestanding Ring-0 Lean kernel raisin-lean v0.8.2 --strict-axioms (275/672 dual-kernel RAISIN_LEAN_OK; 394 capacity_limit, 3 parse_limit, 0 kernel_rejected) and automated + full manual answer-faithfulness review over all 246/246 placeholders (134 exact normalized matches, 112 manually verified equivalent closed forms, 0 trivializations). Agent harness code is public; the 672-proof verification bundle was shared privately with PutnamBench maintainers."
     }
 }
