@@ -16,5 +16,5 @@ theorem putnam_2016_a6
           ∀ P : Polynomial ℝ, P.degree = 3 →
           (∃ x ∈ Icc 0 1, P.eval x = 0) →
           ∫ x in (0)..1, |P.eval x| ≤ c * (sSup {y | ∃ x ∈ Icc 0 1, y = |P.eval x|})) :
-  IsLeast p putnam_2016_a6_solution :=
+  IsLeast {c | p c} putnam_2016_a6_solution :=
 sorry
