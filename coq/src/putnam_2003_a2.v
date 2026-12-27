@@ -14,7 +14,7 @@ Theorem putnam_2003_a2
     (hn : gt n 0)
     (a b : 'I_n -> R)
     (abnneg : forall i : 'I_n, (a i) >= 0 /\ (b i) >= 0)
-    : expR (ln (\prod_(i < n) (a i)) * (1 / n%:R)) +
-      expR (ln (\prod_(i < n) (b i)) * (1 / n%:R)) <=
-      expR (ln (\prod_(i < n) (a i + b i)) * (1 / n%:R)).
+    : (\prod_(i < n) (a i)) `^ (1 / n%:R) +
+      (\prod_(i < n) (b i)) `^ (1 / n%:R) <=
+      (\prod_(i < n) (a i + b i)) `^ (1 / n%:R).
 Proof. Admitted.

@@ -22,6 +22,6 @@ Theorem putnam_2015_b4
         (\sum_(1 <= k < n) 
         (tri_fun i j k))))
     (C : rat)
-    (hf : (fun n : nat => f n) @ \oo --> ratr C)
+    (hf : (fun n : nat => f n) @ \oo --> (ratr C : R))
     : (numq C, denq C) = putnam_2015_b4_solution.
 Proof. Admitted.

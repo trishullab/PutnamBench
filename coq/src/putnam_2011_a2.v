@@ -18,5 +18,5 @@ Theorem putnam_2011_a2
     (hab1 : a 0%nat = 1 /\ b 0%nat = 1)
     (hb : forall n : nat, ge n 1 -> b n = b (n.-1) * a n - 2)
     (hbnd : exists B : R, forall n : nat, `|b n| <= B)
-    : (fun n : nat => \sum_(1 <= i < n.+1) 1/(\prod_(1 <= j < i.+1) (a j))) @ \oo --> putnam_2011_a2_solution.
+    : (fun n : nat => \sum_(1 <= i < n.+1) 1/(\prod_(0 <= j < i) (a j))) @ \oo --> putnam_2011_a2_solution.
 Proof. Admitted.

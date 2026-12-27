@@ -11,10 +11,16 @@ Context d (T : measurableType d) (R : realType) (P : probability T R).
 Definition putnam_2014_a4_solution : R := 1 / 3.
 Open Scope ring_scope.
 Theorem putnam_2014_a4
-    (X : {RV P >-> R})
-    (ed := @expectation _ _ _ P X = 1%:E)
-    (ed2 := @expectation _ _ _ P (X * X) = 2%:E)
-    (ed3 := @expectation _ _ _ P (X * X * X) = 5%:E)
-    : (forall (P : probability T R), putnam_2014_a4_solution <= (pmf X 0)) /\ 
-      (exists (P : probability T R), putnam_2014_a4_solution = (pmf X 0)).
+    : (forall (P : probability T R) (X : {RV P >-> R}),
+        (forall t : T, exists n : nat, X t = n%:R) ->
+        @expectation _ _ _ P X = 1%:E ->
+        @expectation _ _ _ P (X * X) = 2%:E ->
+        @expectation _ _ _ P (X * X * X) = 5%:E ->
+        putnam_2014_a4_solution <= (pmf X 0)) /\ 
+      (exists (P : probability nat R) (X : {RV P >-> R}),
+        (forall t : nat, exists n : nat, X t = n%:R) /\
+        @expectation _ _ _ P X = 1%:E /\
+        @expectation _ _ _ P (X * X) = 2%:E /\
+        @expectation _ _ _ P (X * X * X) = 5%:E /\
+        putnam_2014_a4_solution = (pmf X 0)).
 Proof. Admitted.

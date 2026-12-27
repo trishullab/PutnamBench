@@ -8,7 +8,7 @@ Theorem putnam_1997_a6
         match k with
         | O => 0 
         | S O => 1 
-        | S ((S k'') as k') => (c * x c k' - INR (n - k) * x c k'') / INR k'
+        | S ((S k'') as k') => (c * x c k' - INR (n - k'') * x c k'') / INR k'
     end)
     (npos : gt n 0)
     (hmaxc : X maxc (add n 1) = 0 /\ (forall c : R, X c (add n 1) = 0 -> c <= maxc))

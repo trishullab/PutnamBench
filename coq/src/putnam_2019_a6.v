@@ -16,8 +16,8 @@ Theorem putnam_2019_a6
     (g : R -> R)
     (r : R)
     (hcont : {within [set x | 0 <= x <= 1], continuous g})
-    (hdiff : (forall x : R, 0 < x < 1 -> differentiable g x /\ differentiable g^`() x) /\ {within [set x | 0 <= x <= 1], continuous g^`()})
+    (hdiff : (forall x : R, 0 < x < 1 -> differentiable g x /\ differentiable g^`() x))
     (hr : r > 1)
     (hlim : (fun x : R => g x / (expR (r * ln x))) @ (at_right 0) --> 0)
-    : g^`() @ (at_right 0) --> 0 \/ (fun x : R => sup [set y : R | exists x' : R, 0 < x' <= x /\ y = expR (r * ln x') * `|g^`(2) x'|]) @ (at_right 0) --> +oo.
+    : g^`() @ (at_right 0) --> 0 \/ (forall M x : R, 0 < x -> exists x' : R, 0 < x' <= x /\ M < expR (r * ln x') * `|g^`(2) x'|).
 Proof. Admitted.

@@ -14,8 +14,8 @@ Definition putnam_1975_a3_solution : ((R * R * R) -> (R * R * R)) * ((R * R * R)
 Theorem putnam_1975_a3
     (a b c : R)
     (hi : 0 < a /\ a < b < c)
-    (P : (R * R * R) -> Prop := fun xyz: R * R * R => let '(x, y, z) := xyz in (x >= 0 /\ y >= 0 /\ z >= 0 /\ expR (b * ln x) + expR (b * ln y) + expR (b * ln z) = 1))
-    (f : (R * R * R) -> R := fun xyz: R * R * R => let '(x, y, z) := xyz in expR (a * ln x) + expR (b * ln y) + expR (c * ln z))
+    (P : (R * R * R) -> Prop := fun xyz: R * R * R => let '(x, y, z) := xyz in (x >= 0 /\ y >= 0 /\ z >= 0 /\ x `^ b + y `^ b + z `^ b = 1))
+    (f : (R * R * R) -> R := fun xyz: R * R * R => let '(x, y, z) := xyz in x `^ a + y `^ b + z `^ c)
     : (P ((fst putnam_1975_a3_solution) (a, b, c)) /\ forall x y z : R, P (x, y, z) ->
     f (x, y, z) <= f ((fst putnam_1975_a3_solution) (a, b, c))) /\
     (P ((snd putnam_1975_a3_solution) (a, b, c)) /\ forall x y z : R, P (x, y, z) ->

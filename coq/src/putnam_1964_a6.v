@@ -1,6 +1,6 @@
 From mathcomp Require Import all_algebra all_ssreflect.
 From mathcomp Require Import reals topology normedtype.
-From mathcomp Require Import classical_sets.
+From mathcomp Require Import classical_sets cardinality.
 
 Set Implicit Arguments.
 Unset Strict Implicit.
@@ -12,6 +12,7 @@ Local Open Scope classical_set_scope.
 Variable R : realType.
 Theorem putnam_1964_a6 
     (T : set R)
+    (hT : finite_set T)
     (pairs : set (R * R) := [set p : R * R | p.1 \in T /\ p.2 \in T /\ p.1 < p.2])
     (distance : (R * R) -> R := fun p => p.2 - p.1)
     (hrepdist : forall p : R * R, p \in pairs ->

@@ -6,7 +6,7 @@ Theorem putnam_2017_b6
         | nil => 0
         | x :: xs => (if Nat.ltb i 2 then x else i * x) + weighted_sum xs (i + 1)
     end)
-    (h : list nat -> Prop := fun l => Hweighted_sum l 0 %| 2017 = true)
+    (h : list nat -> Prop := fun l => 2017 %| Hweighted_sum l 0 = true)
     (A: Ensemble (list nat) := fun l => (length l = 64 /\ NoDup l /\ forall (n: nat), In n l -> 1 <= n <= 2017 /\ h l))
     : cardinal (list nat) A putnam_2017_b6_solution.
 Proof. Admitted.

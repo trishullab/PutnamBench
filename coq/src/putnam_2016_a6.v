@@ -17,8 +17,8 @@ Theorem putnam_2016_a6
     (C : R)
     (p : R -> Prop)
     (max : {poly R} -> R)
-    (hmax : forall P, exists x : R, 0 <= x <= 1 /\ P.[x] = max P)
-    (hmaxub : forall P, forall x, 0 <= x <= 1 -> P.[x] <= max P)
-    (hp : forall c, p c <-> forall P : {poly R}, (size P = 4%nat) -> (exists x : R, 0 <= x <= 1 /\ P.[x] = 0) -> \int[mu]_(x in [set x | 0 <= x <= 1]) P.[x] <= c * max P)
-    : p putnam_2016_a6_solution /\ forall C, p C -> C <= putnam_2016_a6_solution.
+    (hmax : forall P, exists x : R, 0 <= x <= 1 /\ `|P.[x]| = max P)
+    (hmaxub : forall P, forall x, 0 <= x <= 1 -> `|P.[x]| <= max P)
+    (hp : forall c, p c <-> forall P : {poly R}, (size P = 4%nat) -> (exists x : R, 0 <= x <= 1 /\ P.[x] = 0) -> \int[mu]_(x in [set x | 0 <= x <= 1]) `|P.[x]| <= c * max P)
+    : p putnam_2016_a6_solution /\ forall C, p C -> putnam_2016_a6_solution <= C.
 Proof. Admitted.

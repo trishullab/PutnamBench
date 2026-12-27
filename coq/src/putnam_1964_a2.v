@@ -18,6 +18,7 @@ Theorem putnam_1964_a2
     : putnam_1964_a2_solution alpha = [set f : R -> R | 
         (forall x : R, 0 <= x <= 1 -> (f x > 0)
         /\ {within [set x | 0 <= x <= 1], continuous f}) 
+        /\ \int[mu]_(x in [set x | 0 <= x <= 1]) (f x) = 1
         /\ \int[mu]_(x in [set x | 0 <= x <= 1]) (x * f x) = alpha
         /\ \int[mu]_(x in [set x | 0 <= x <= 1]) (x ^+ 2 * f x) = alpha ^+ 2].
 Proof. Admitted.

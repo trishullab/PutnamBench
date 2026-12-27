@@ -18,6 +18,7 @@ Theorem putnam_2012_b1
     (hf2 : f2 \in S)
     (hsum : forall f g : R -> R, f \in S -> g \in S -> (fun x => f x + g x) \in S)
     (hcomp : forall f g : R -> R, f \in S -> g \in S -> (fun x => f (g x)) \in S)
-    (hdiff : forall f g : R -> R, f \in S -> g \in S -> (forall x : R, f x >= g x) -> (fun x => f x - g x) \in S)
+    (hdiff : forall f g : R -> R, f \in S -> g \in S -> (forall x : R, 0 <= x -> f x >= g x) -> (fun x => f x - g x) \in S)
+    (hext : forall f g : R -> R, f \in S -> (forall x : R, 0 <= x -> f x = g x) -> g \in S)
     : forall f g : R -> R, f \in S -> g \in S -> (fun x => f x * g x) \in S.
 Proof. Admitted.
