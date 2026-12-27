@@ -4,6 +4,8 @@ open Finset
 
 namespace Putnam2026D3
 
+/-- Potential directed arrows `i → j` with `i > j` on the `n`-space board `Fin n`
+(where `0, 1, ..., n - 1` correspond to spaces `1, 2, ..., n`). -/
 def Arrow (n : ℕ) : Type := {p : Fin n × Fin n // p.2 < p.1}
 
 instance (n : ℕ) : Fintype (Arrow n) :=
@@ -12,9 +14,15 @@ instance (n : ℕ) : Fintype (Arrow n) :=
 instance (n : ℕ) : DecidableEq (Arrow n) :=
   inferInstanceAs (DecidableEq {p : Fin n × Fin n // p.2 < p.1})
 
+/-- Probability of generating a specific board `G : Arrow n → Bool`, where each arrow `i → j`
+(`i > j`) is included independently with probability `1 / n`. -/
 noncomputable def boardProb (n : ℕ) (G : Arrow n → Bool) : ℝ :=
   ∏ e : Arrow n, if G e then (1 : ℝ) / (n : ℝ) else 1 - (1 : ℝ) / (n : ℝ)
 
+/-- `FirstPlayerWins G i` holds iff the player to move from space `i` has a winning strategy:
+there is a legal move `i → j` such that for every legal opponent reply `j → k`, the player
+to move from `k` again has a winning strategy (vacuously true if `j` has no outgoing arrows).
+Because every move strictly decreases the space index, this acyclic impartial game is determined. -/
 inductive FirstPlayerWins {n : ℕ} (G : Arrow n → Bool) : Fin n → Prop where
   | win (i j : Fin n) (h : j < i) :
       G ⟨(i, j), h⟩ = true →
@@ -35,6 +43,7 @@ Prove that the probability of generating a game board for which the first player
 theorem putnam_2026_d3
     (n : ℕ)
     (hn : 2 ≤ n) :
+    -- Sum of `boardProb n G` over all boards where the first player wins starting at space `n` (`n - 1` in `Fin n`)
     (∑ G : Putnam2026D3.Arrow n → Bool,
       if Putnam2026D3.FirstPlayerWins G ⟨n - 1, by omega⟩ then
         Putnam2026D3.boardProb n G

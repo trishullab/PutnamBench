@@ -1,6 +1,6 @@
 import Mathlib
 
-open Finset
+open scoped ArithmeticFunction.sigma
 
 /--
 For positive integers $k$ and $n$, let $S_k(n)$ be the number of solutions $(x_1,\dots,x_k)$ of
@@ -15,6 +15,6 @@ theorem putnam_2026_d2
     (S : ℕ → ℕ)
     (hS : ∀ n : ℕ, 0 < n → S n = {x : Fin k → ℤ | ∑ i : Fin k, (x i) ^ 2 = (n : ℤ)}.ncard)
     (d : ℕ)
-    (hd : ∀ m : ℕ, m ∣ d ↔ ∀ n : ℕ, 0 < n → m ∣ S n) :
-    (d - 1) ∣ ∑ m ∈ Nat.divisors k, m := by
+    (hd : IsGreatest {m : ℕ | ∀ n : ℕ, 0 < n → m ∣ S n} d) :
+    (d - 1) ∣ σ 1 k := by
   sorry
