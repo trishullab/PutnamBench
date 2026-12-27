@@ -17,6 +17,6 @@ Theorem putnam_2017_a1
         (forall n : int, n > 0 /\ (n ^ 2) \in S -> n \in S) /\
         (forall n : int, n \in S -> (n + 5) ^ 2 \in S))
     (S : set int)
-    (hS : IsQualifying S /\ forall T : set int, T `<=` S -> ~ IsQualifying T)
+    (hS : IsQualifying S /\ forall T : set int, IsQualifying T -> S `<=` T)
     : ~` S `&` [set n : int | n > 0] = putnam_2017_a1_solution.
 Proof. Admitted.
