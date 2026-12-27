@@ -1,5 +1,5 @@
 Require Import Reals Coquelicot.Coquelicot.
-Definition putnam_2001_b2_solution : R -> R -> Prop := (fun x y : R => x = (3 ^ (1 / 5) + 1) / 2 /\ y = (3 ^ (1 / 5) - 1) / 2).
+Definition putnam_2001_b2_solution : R -> R -> Prop := (fun x y : R => x = (Rpower 3 (1 / 5) + 1) / 2 /\ y = (Rpower 3 (1 / 5) - 1) / 2).
 Theorem putnam_2001_b2
     (x y : R)
     (hx : x <> 0)

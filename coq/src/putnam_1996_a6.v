@@ -4,5 +4,5 @@ Definition putnam_1996_a6_solution (c: R) (f: R -> R) :=  if Rle_dec c (1/4) the
 Theorem putnam_1996_a6
     (c: R)
     (hc : c > 0)
-    : forall (f: R -> R), (continuity f /\ (forall (x: R), f x = pow x 2 + c)) <-> putnam_1996_a6_solution c f.
+    : forall (f: R -> R), (continuity f /\ (forall (x: R), f x = f (pow x 2 + c))) <-> putnam_1996_a6_solution c f.
 Proof. Admitted.

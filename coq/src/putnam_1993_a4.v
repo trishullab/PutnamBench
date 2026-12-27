@@ -2,7 +2,7 @@ Require Import List Bool Reals Peano_dec Coquelicot.Coquelicot.
 Open Scope nat_scope.
 Fixpoint s_sum (a : nat -> nat) (k : nat) (s : nat -> bool) : nat := 
     match k with
-    | O => a 0
+    | O => if s 0 then a 0 else 0
     | S k' => (if s k then a k else 0) + s_sum a k' s
     end.
 Theorem putnam_1993_a4 

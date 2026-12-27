@@ -6,5 +6,5 @@ Theorem putnam_1995_b4
     (hcontfrac : contfrac = 2207 - 1/contfrac)
     (hcontfrac' : 1 < contfrac)
     : let (abc, d) := putnam_1995_b4_solution in let (ab, c) := abc in let (a, b) := ab in 
-    pow contfrac (1 / 8) = (IZR a + IZR b * sqrt (IZR c))/IZR d.
+    Rpower contfrac (1 / 8) = (IZR a + IZR b * sqrt (IZR c))/IZR d.
 Proof. Admitted.

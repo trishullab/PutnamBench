@@ -4,7 +4,7 @@ Theorem putnam_2008_b2
     (f := fix F (n: nat) (x: R) :=
         match n with
         | O => ln x
-        | S n' => RInt (fun t => F n' t) 0 x
+        | S n' => RInt_gen (fun t => F n' t) (at_right 0) (at_point x)
     end)
-    : Lim_seq (fun n => INR (fact n) * f n 1 / ln (INR n)) = putnam_2008_b2_solution. 
+    : is_lim_seq (fun n => INR (fact n) * f n 1 / ln (INR n)) putnam_2008_b2_solution.
 Proof. Admitted.

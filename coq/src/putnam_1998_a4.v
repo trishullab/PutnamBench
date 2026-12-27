@@ -13,6 +13,6 @@ Theorem putnam_1998_a4
     (hA1 : A 1 = [:: 0])
     (hA2 : A 2 = [:: 1])
     (hA : forall n, gt n 0 -> A (n.+2) = A (n.+1) ++ A n) 
-    (of_digits : list nat -> nat := fun L => foldl (fun x y => 10 * y + x) 0 L)
+    (of_digits : list nat -> nat := fun L => foldl (fun x y => 10 * x + y) 0 L)
     : [set n : nat | ge n 1 /\ 11 %| of_digits (A n)] = putnam_1998_a4_solution.
 Proof. Admitted.
