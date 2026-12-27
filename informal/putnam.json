@@ -5524,5 +5524,109 @@
             "analysis",
             "number_theory"
         ]
+    },
+    {
+        "problem_name": "putnam_2026_a1",
+        "informal_statement": "Let $S$ be the set of positive integers of the form $(3a-1)(3b-1)$, where $a$ and $b$ are positive integers. Determine how many of the integers $1, 2, \\dots, 2026$ can be written as the difference of two elements of $S$.",
+        "informal_solution": "Show that there are $675$ such integers.",
+        "tags": [
+            "number_theory"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_a2",
+        "informal_statement": "Let $X$ denote the set of $11$-tuples $(x_1,x_2,\\dots,x_{11})$ of nonzero real numbers satisfying the system of equations\n$$\\begin{aligned}\nx_1 + x_2 + \\cdots + x_{11} &= 0 \\\\\nx_1 + 2x_2 + \\cdots + 11x_{11} &= 0.\n\\end{aligned}$$\nDetermine the number of $11$-tuples of the form\n$$\\left( \\frac{x_1}{|x_1|}, \\frac{x_2}{|x_2|}, \\dots, \\frac{x_{11}}{|x_{11}|} \\right)$$\nas $(x_1, x_2, \\dots, x_{11})$ ranges over $X$.",
+        "informal_solution": "Show that there are $2026$ such $11$-tuples.",
+        "tags": [
+            "linear_algebra",
+            "combinatorics"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_a3",
+        "informal_statement": "Let $f\\colon [0, \\infty) \\to [0, \\infty)$ be a continuous function. Suppose that\n$$f(x) + f(y) + f(x+y) \\leq 1$$\nfor all $x$ and $y$. Prove\n$$\\int_0^\\infty f(x)e^{-x}\\,dx \\leq \\frac{1}{3}.$$",
+        "informal_solution": "None.",
+        "tags": [
+            "analysis"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_b1",
+        "informal_statement": "Let $P_n$ be the probability that the number of heads obtained in $n$ flips of a fair coin is an integer multiple of $4$. Find all positive integers $n$ such that $P_n = 1/4$.",
+        "informal_solution": "Show that the positive integers $n$ are those with $n \\equiv 2 \\pmod{4}$.",
+        "tags": [
+            "probability",
+            "combinatorics"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_b2",
+        "informal_statement": "For positive integers $r$ and $s$, set $a_0 = b_0 = 0$ and let\n$$a_n = r^2 a_{n-1} + 1 \\qquad \\text{and} \\qquad b_n = r s b_{n-1} + 1$$\nfor positive integers $n$. For which pairs $(r,s)$ does there exist $n \\geq 2$ such that $a_n$ is divisible by $b_n$?",
+        "informal_solution": "Show that the pairs $(r,s)$ are those with $s = 1$ or $r = s$.",
+        "tags": [
+            "number_theory",
+            "algebra"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_b3",
+        "informal_statement": "Let $n$ be a positive integer, and let $F$ be a family of $n$ distinct nonempty subsets of $\\{1,2,\\dots,n\\}$ satisfying the following condition: Whenever $S$ and $T$ are distinct elements of $F$,\n$$|S \\cap T| \\leq \\frac{7}{9} \\cdot \\frac{|S| \\cdot |T|}{n}.$$\nShow that some set $S$ in $F$ has at most three elements.",
+        "informal_solution": "None.",
+        "tags": [
+            "combinatorics",
+            "linear_algebra"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_c1",
+        "informal_statement": "Find the number of ordered quintuples $(a, b, c, d, e)$ of (not necessarily distinct) integers in $\\{-100, -99, \\dots, 99, 100\\}$ such that\n$$(2!)^a (3!)^b (4!)^c (5!)^d (6!)^e = 1.$$",
+        "informal_solution": "Show that there are $17751$ such quintuples.",
+        "tags": [
+            "number_theory",
+            "combinatorics"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_c2",
+        "informal_statement": "Given distinct positive real numbers $r_1, r_2, \\dots, r_n$, prove that there exists a positive real number $x$ such that\n$$\\sin(e^{r_1 x}) < \\sin(e^{r_2 x}) < \\cdots < \\sin(e^{r_n x}).$$",
+        "informal_solution": "None.",
+        "tags": [
+            "analysis"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_c3",
+        "informal_statement": "An equilateral triangle of side length $n$ is tiled with $n^2$ congruent equilateral triangles, and each vertex of the tiling is colored either black or white. Show that there must be a path connecting $\\lceil 2n/3\\rceil + 1$ vertices all of the same color, walking along the edges of the tiling and never visiting the same vertex twice. (As usual, $\\lceil t \\rceil$ denotes the least integer greater than or equal to $t$.)",
+        "informal_solution": "None.",
+        "tags": [
+            "combinatorics",
+            "geometry"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_d1",
+        "informal_statement": "Squares $Q_1, Q_2, Q_3, \\dots$ touch one another, the coordinate axes, and the hyperbola $xy=1$ in the manner shown. Let $s_i$ be the length of a side of $Q_i$. Show that the series\n$$\\sum_{i=1}^\\infty s_i s_{i+1}^2$$\nconverges, and find its sum. [Figure not included. Each square $Q_i$ lies in the first quadrant with its bottom edge on the $x$-axis; $Q_1$ has its left edge on the $y$-axis, each $Q_{i+1}$ has its left edge flush against the right edge of $Q_i$, and the upper right vertex of each $Q_i$ lies on the hyperbola $xy=1$.]",
+        "informal_solution": "Show that the series converges to $1$.",
+        "tags": [
+            "analysis",
+            "geometry"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_d2",
+        "informal_statement": "For positive integers $k$ and $n$, let $S_k(n)$ be the number of solutions $(x_1,\\dots,x_k)$ of\n$$x_1^2 + \\cdots + x_k^2 = n$$\nin integers $x_1,\\dots,x_k$. Let $d$ be the greatest common divisor of\n$$S_k(1), S_k(2), S_k(3), \\dots.$$\nProve that $d-1$ divides the sum of all positive integer divisors of $k$.",
+        "informal_solution": "None.",
+        "tags": [
+            "number_theory"
+        ]
+    },
+    {
+        "problem_name": "putnam_2026_d3",
+        "informal_statement": "Let $n \\geq 2$ be a fixed integer. A game board with $n$ spaces, labeled $1,2,\\dots,n$, is constructed by randomly drawing arrows as follows: For each pair of spaces $i$ and $j$ with $i>j$, independently with probability $1/n$, an arrow is drawn from $i$ to $j$. No other arrows are drawn.\n\nThe game is then played between two players as follows: A token starts on space $n$, and the players alternate moves. A legal move in the game is to move the token from space $i$ to space $j$ when there is an arrow from $i$ to $j$. A player with no legal move loses.\n\nProve that the probability of generating a game board for which the first player has a winning strategy is at most $1/2$.",
+        "informal_solution": "None.",
+        "tags": [
+            "probability",
+            "combinatorics"
+        ]
     }
 ]
