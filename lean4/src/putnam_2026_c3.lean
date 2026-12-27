@@ -15,16 +15,18 @@ def triAdj {n : ℕ} (u v : TriVertex n) : Prop :=
 
 end Putnam2026C3
 
+open Putnam2026C3
+
 /--
 An equilateral triangle of side length $n$ is tiled with $n^2$ congruent equilateral triangles, and each vertex of the tiling is colored either black or white. Show that there must be a path connecting $\lceil 2n/3\rceil + 1$ vertices all of the same color, walking along the edges of the tiling and never visiting the same vertex twice. (As usual, $\lceil t \rceil$ denotes the least integer greater than or equal to $t$.)
 -/
 theorem putnam_2026_c3
     (n : ℕ)
     (hn : 0 < n)
-    (color : Putnam2026C3.TriVertex n → Bool) :
+    (color : TriVertex n → Bool) :
     -- A sequence of `⌈2n/3⌉ + 1` vertices forming a simple, monochromatic path along tiling edges
-    ∃ (p : Fin (⌈(2 * (n : ℝ)) / 3⌉₊ + 1) → Putnam2026C3.TriVertex n),
+    ∃ (p : Fin (⌈(2 * (n : ℝ)) / 3⌉₊ + 1) → TriVertex n),
       Function.Injective p ∧ -- never visits the same vertex twice
-      (∀ i : Fin ⌈(2 * (n : ℝ)) / 3⌉₊, Putnam2026C3.triAdj (p i.castSucc) (p i.succ)) ∧ -- steps along edges
+      (∀ i : Fin ⌈(2 * (n : ℝ)) / 3⌉₊, triAdj (p i.castSucc) (p i.succ)) ∧ -- steps along edges
       (∃ c : Bool, ∀ i : Fin (⌈(2 * (n : ℝ)) / 3⌉₊ + 1), color (p i) = c) := by -- all same color
   sorry

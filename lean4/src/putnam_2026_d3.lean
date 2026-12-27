@@ -17,20 +17,29 @@ instance (n : ℕ) : DecidableEq (Arrow n) :=
 /-- Probability of generating a specific board `G : Arrow n → Bool`, where each arrow `i → j`
 (`i > j`) is included independently with probability `1 / n`. -/
 noncomputable def boardProb (n : ℕ) (G : Arrow n → Bool) : ℝ :=
-  ∏ e : Arrow n, if G e then (1 : ℝ) / (n : ℝ) else 1 - (1 : ℝ) / (n : ℝ)
+  ∏ e : Arrow n, if G e then 1 / (n : ℝ) else 1 - 1 / (n : ℝ)
 
-/-- `FirstPlayerWins G i` holds iff the player to move from space `i` has a winning strategy:
-there is a legal move `i → j` such that for every legal opponent reply `j → k`, the player
-to move from `k` again has a winning strategy (vacuously true if `j` has no outgoing arrows).
-Because every move strictly decreases the space index, this acyclic impartial game is determined. -/
-inductive FirstPlayerWins {n : ℕ} (G : Arrow n → Bool) : Fin n → Prop where
-  | win (i j : Fin n) (h : j < i) :
-      G ⟨(i, j), h⟩ = true →
-      (∀ k : Fin n, ∀ h' : k < j, G ⟨(j, k), h'⟩ = true → FirstPlayerWins G k) →
-      FirstPlayerWins G i
+mutual
+  /-- The player to move from space `i` loses if every legal move `i → j` gives the next player
+  a winning strategy from `j` (in particular, if there is no legal move from `i`, this holds
+  vacuously, so a player with no legal move loses). -/
+  inductive FirstPlayerLoses {n : ℕ} (G : Arrow n → Bool) : Fin n → Prop where
+    | intro (i : Fin n) :
+        (∀ (j : Fin n) (h : j < i), G ⟨(i, j), h⟩ = true → FirstPlayerWins G j) →
+        FirstPlayerLoses G i
+
+  /-- The player to move from space `i` has a winning strategy if there is a legal move `i → j`
+  after which the next player loses. -/
+  inductive FirstPlayerWins {n : ℕ} (G : Arrow n → Bool) : Fin n → Prop where
+    | intro (i j : Fin n) (h : j < i) :
+        G ⟨(i, j), h⟩ = true →
+        FirstPlayerLoses G j →
+        FirstPlayerWins G i
+end
 
 end Putnam2026D3
 
+open Putnam2026D3
 open scoped Classical
 
 /--
@@ -44,8 +53,6 @@ theorem putnam_2026_d3
     (n : ℕ)
     (hn : 2 ≤ n) :
     -- Sum of `boardProb n G` over all boards where the first player wins starting at space `n` (`n - 1` in `Fin n`)
-    (∑ G : Putnam2026D3.Arrow n → Bool,
-      if Putnam2026D3.FirstPlayerWins G ⟨n - 1, by omega⟩ then
-        Putnam2026D3.boardProb n G
-      else 0) ≤ 1 / 2 := by
+    (∑ G : Arrow n → Bool,
+      if FirstPlayerWins G ⟨n - 1, by omega⟩ then boardProb n G else 0) ≤ 1 / 2 := by
   sorry
