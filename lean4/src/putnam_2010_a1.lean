@@ -13,5 +13,5 @@ theorem putnam_2010_a1
       (∃ boxes : Finset.Icc 1 n → Fin k, ∀ i j : Fin k,
         ∑ x ∈ Finset.univ.filter (boxes · = i), (x : ℕ) =
         ∑ x ∈ Finset.univ.filter (boxes · = j), (x : ℕ))) :
-    IsGreatest kboxes (putnam_2010_a1_solution n) :=
+    IsGreatest {k | kboxes k} (putnam_2010_a1_solution n) :=
   sorry

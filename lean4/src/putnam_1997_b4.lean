@@ -7,7 +7,7 @@ Let $a_{m,n}$ denote the coefficient of $x^n$ in the expansion of $(1+x+x^2)^m$.
 -/
 theorem putnam_1997_b4
     (a : ℕ → ℕ → ℤ)
-    (ha : ∀ m n, a m n = coeff ((1 + X + X ^ 2) ^ m) n)
+    (ha : ∀ m n, a m n = ((1 + X + X ^ 2 : Polynomial ℤ) ^ m).coeff n)
     (k : ℕ) :
     (∑ i ∈ Finset.Iic ⌊2 * (k : ℚ) / 3⌋₊, (-1) ^ i * a (k - i) i) ∈ Icc 0 1 :=
   sorry

@@ -1,7 +1,6 @@
 import Mathlib.Lean.CoreM
 import Mathlib.Util.GetAllModules
 import Lean.Elab.Frontend
-import Batteries.Data.String.Matcher
 import Lean.Util.Path
 
 
@@ -56,12 +55,12 @@ def escapeDocstring (s : String) : String := Id.run do
   | [] => s
   | x :: parts =>
     return x ++ (String.join <| parts.map fun p =>
-      if (p.get? 0 |>.map Char.isAlpha).getD false then s!"< {p}" else s!"<{p}")
+      if ((String.Pos.Raw.get? p 0).map Char.isAlpha).getD false then s!"< {p}" else s!"<{p}")
 
 /-- Return true if the entry is ok -/
 def checkEntry (entry : InformalJsonEntry) : CoreM EntryResult := do
-  let doc? := (← Lean.findDocString? (← getEnv) entry.problem_name).map String.trim
-  if doc? = some (escapeDocstring entry.informal_statement.trim) then
+  let doc? := (← Lean.findDocString? (← getEnv) entry.problem_name).map (·.trimAscii.toString)
+  if doc? = some (escapeDocstring entry.informal_statement.trimAscii.toString) then
     return .docMatching
   else if let .some doc := doc? then
     let srcInfo ← getSource entry.problem_name
@@ -70,7 +69,7 @@ def checkEntry (entry : InformalJsonEntry) : CoreM EntryResult := do
       \nPlease either change this docstring or modify the JSON file. Be careful to escape LaTeX when writing JSON.\
       \nThe JSON file currently contains:\
       \n\
-      \n{escapeDocstring entry.informal_statement.trim}\
+      \n{escapeDocstring entry.informal_statement.trimAscii.toString}\
       \n\
       \nWhile the docstring contains:
       \n\
@@ -95,12 +94,12 @@ where
     -- hack, but good enough
     let fname : System.FilePath := "src" / s!"{entry.problem_name.toString}.lean"
     let mut raw ← IO.FS.readFile fname
-    let .some thm := raw.findSubstr? "\ntheorem" | throwError "Cannot find theorem command"
-    raw :=
-      String.Pos.Raw.extract raw ⟨0⟩ thm.startPos
-      ++ "\n/--\n" ++ entry.informal_statement.trim ++ "\n-/"
-      ++ String.Pos.Raw.extract raw thm.startPos raw.rawEndPos
-    IO.FS.writeFile fname raw
+    match raw.splitOn "\ntheorem" with
+    | before :: first :: rest =>
+      let after := "\ntheorem".intercalate (first :: rest)
+      raw := before ++ "\n/--\n" ++ entry.informal_statement.trimAscii.toString ++ "\n-/\ntheorem" ++ after
+      IO.FS.writeFile fname raw
+    | _ => throwError "Cannot find theorem command"
 
 def main : IO UInt32 := do
   initSearchPath (← findSysroot)

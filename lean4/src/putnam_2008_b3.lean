@@ -15,5 +15,5 @@ theorem putnam_2008_b3
       ∃ᵉ (A : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 4))) (C ∈ A),
         Module.finrank ℝ A.direction = 2 ∧
         sphere C r ∩ A ⊆ H) :
-    IsGreatest contains putnam_2008_b3_solution :=
+    IsGreatest {r | contains r} putnam_2008_b3_solution :=
   sorry
