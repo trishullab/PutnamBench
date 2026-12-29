@@ -12,7 +12,17 @@ PutnamBench aims to support research in automated mathematical reasoning by prov
 
 PutnamBench includes factored solutions for problems which require exhibiting a numerical answer in addition to its proof of correctness. For these problems, one can attempt two tasks: proving the problem with the numerical answer written into the theorem statement, or additionally producing the answer along with the proof.
 
-We are hosting a [**leaderboard**](https://trishullab.github.io/PutnamBench/leaderboard.html) and will readily receive evaluation results which are accompanied by a preprint or publication. **Do not** include proofs as confirmation in any public setting. Please reach out privately at `george.tsoukalas@utexas.edu` with any requests for additions to the leaderboard. 
+## Leaderboard and submissions
+
+The [**PutnamBench leaderboard**](https://trishullab.github.io/PutnamBench/leaderboard.html) features fully open-source methods by default. Select **All methods** to compare them with partially open and closed systems.
+
+**New submissions that rely solely on off-the-shelf frontier models are no longer eligible.** This includes harnesses that only prompt, retry, or route between frontier models from providers such as OpenAI, Anthropic, Meta, and Google DeepMind. Publishing the harness alone does not change eligibility.
+
+It is now straightforward to connect these models to a proof assistant. A high score alone tells us little about what the harness contributes. The restriction applies only to new submissions. Existing entries and submissions already under review are unaffected.
+
+To submit a result, email [george.tsoukalas@utexas.edu](mailto:george.tsoukalas@utexas.edu) privately with a preprint or publication describing the method. Identify the models used and link to any public code and weights. **Keep generated proofs private**, including during review.
+
+## Community feedback
 
 **We strongly encourage community feedback!** Please let us know if you have any comments for improving PutnamBench. If you notice any mistakes, please raise an issue on the repository and we will address it. We kindly ask that you do not write formal proofs for any of the problems in an effort to reduce contamination. If you do wish to write formal proofs for a subset of the problems, we please ask that you first engage in discussion with us.
 

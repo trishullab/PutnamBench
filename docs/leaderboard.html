@@ -1,23 +1,18 @@
 <!doctype html>
-<html>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400&display=swap"
-    rel="stylesheet"
-  />
-
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400&display=swap"
+      rel="stylesheet"
+    />
     <title>PutnamBench Leaderboard</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
-    <!-- favicon.svg -->
-    <!-- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👍</text></svg>"> -->
-    <!-- <link rel="icon" href="/favicon.svg" /> -->
     <link
       rel="icon"
-      href="/static/images/icon.svg"
+      href="static/images/icon.svg"
     />
     <link
       rel="stylesheet"
@@ -32,98 +27,88 @@
       }
 
       #content {
-        width: 75%;
+        max-width: 1160px;
+        padding: 0 1rem 2rem;
       }
 
-      th,
-      td {
-        text-align: left;
+      .ranking-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        width: 100%;
       }
 
-      th {
-        background-color: #f2f2f2;
+      .ranking-controls select {
+        width: auto;
+        max-width: 100%;
+      }
+
+      #ranking {
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      #ranking th {
+        background: #e6f4ec;
+      }
+
+      #ranking td:nth-child(2) {
+        width: 34%;
+      }
+
+      #ranking td:nth-child(2),
+      #ranking td:nth-child(4) {
+        overflow-wrap: anywhere;
+      }
+
+      #ranking td:last-child {
+        white-space: nowrap;
+      }
+
+      #submission-policy {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        background: #eff8f3;
+        border-left: 4px solid #198754;
+        font-size: 0.9rem;
       }
 
       #notes {
-        font-size: 1em;
-      }
-
-      #notes h3 {
-        margin-top: 1em;
-        font-size: 2em;
-        text-align: center;
+        align-self: stretch;
+        font-size: 0.9rem;
       }
 
       #notes li {
-        font-size: 1.2em;
-        font-weight: 300;
-        margin: 1em;
+        margin-bottom: 0.6rem;
       }
 
-      .form-select {
-        font-size: 1em;
-      }
-
-      .featured-leaderboard {
-        position: relative;
-        background: linear-gradient(145deg, #fffaf0 0%, #fff3cd 100%);
-        border: 3px solid #f0b429;
-        border-radius: 0.8rem;
-        padding: 0.9rem 0.7rem 0.7rem;
-        box-shadow: 0 0.45rem 1.25rem rgba(141, 96, 0, 0.2);
-      }
-
-      .featured-leaderboard .featured-badge {
-        display: inline-block;
-        margin-bottom: 0.45rem;
-        padding: 0.2rem 0.65rem;
-        border-radius: 999px;
-        background-color: #f0b429;
-        color: #3d2a00;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
-
-      .featured-leaderboard > label {
-        color: #684d00 !important;
-        font-size: 1.05rem !important;
-        font-weight: 700;
-      }
-
-      .featured-leaderboard table {
-        background-color: #ffffff;
-      }
-
-      .featured-leaderboard th {
-        background-color: #ffecb5;
-        color: #4d3900;
-      }
-
-      @media screen and (max-width: 1400px) {
-        body {
-          font-size: 1.6vw;
-        }
-
+      @media (max-width: 660px) {
         #content {
-          width: 100%;
+          padding: 0 0.5rem 1rem;
         }
 
-        h1 {
-          font-size: 2em;
+        .ranking-controls {
+          justify-content: center;
         }
 
-        h2 {
-          font-size: 1.6em;
+        #ranking {
+          font-size: 0.75rem;
         }
 
-        h3 {
-          font-size: 1.2em;
+        #ranking th, #ranking td {
+          padding: 0.4rem 0.25rem;
         }
 
-        table {
-          font-size: small;
+        #ranking th:nth-child(5), #ranking td:nth-child(5) {
+          display: none;
+        }
+      }
+
+      @media (min-width: 661px) {
+        .mobile-date {
+          display: none;
         }
       }
     </style>
@@ -134,92 +119,54 @@
       id="content"
       class="container-fluid d-flex flex-column align-items-center gap-3"
     >
-      <h1 class="text-nowrap mt-5">🏆 PutnamBench Leaderboard 🏆</h1>
-      <h3 class="fw-light text-nowrap">
-        <small id="warning"
-          >Benchmarking formal mathematical reasoning on the Putnam Mathematical Competition.<br
-        /></small>
-      </h3>
-      <div class="d-flex flex-row justify-content-center gap-3">
-        <a href="https://github.com/trishullab/PutnamBench"
-          ><img
-            src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white"
-            alt="github"
-            class="img-fluid"
-        /></a>
-        <a href="https://arxiv.org/abs/2407.11214"
-          ><img
-            src="https://img.shields.io/badge/Paper-a55fed.svg?style=for-the-badge"
-            alt="paper"
-            class="img-fluid"
-        /></a>
+      <h1 class="text-center mt-4">🏆 PutnamBench Leaderboard</h1>
+      <div class="d-flex gap-3 small">
+        <a href="https://github.com/trishullab/PutnamBench">GitHub</a>
+        <a href="https://arxiv.org/abs/2407.11214">Paper</a>
+        <a href="#submission-policy">Submission policy</a>
       </div>
-      <div class="btn-group" role="group" id="Prover">
-        <input
-          type="radio"
-          class="btn-check"
-          name="prover"
-          id="leanProver"
-          checked
-        />
-        <label class="btn btn-outline-primary" style="font-size: 12px;" for="leanProver">Lean</label>
-        <input type="radio" class="btn-check" name="prover" id="otherProvers" />
-        <label class="btn btn-outline-primary" style="font-size: 12px;" for="otherProvers">Isabelle &amp; Rocq</label>
+      <div class="ranking-controls">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Method visibility">
+          <input type="radio" class="btn-check" name="visibility" id="fullyOpen" checked />
+          <label class="btn btn-outline-success" for="fullyOpen">Fully open source</label>
+          <input type="radio" class="btn-check" name="visibility" id="allMethods" />
+          <label class="btn btn-outline-success" for="allMethods">All methods</label>
+        </div>
+        <select id="track" class="form-select form-select-sm" aria-label="Leaderboard track">
+          <option value="lean-wsolution">Lean with answers</option>
+          <option value="lean-nosolution">Lean without answers</option>
+          <option value="leanAllSolved">Lean · all 672 solved by cost</option>
+          <option value="isabelle-wsolution">Isabelle</option>
+          <option value="coq-wsolution">Rocq</option>
+        </select>
       </div>
-      <!-- <div id="chart" style="width: 100%; height: 600px"></div> -->
-      <div id="leanLeaderboards" class="container-fluid d-flex flex-row flex-nowrap">
-        <div class="container-fluid d-flex flex-column align-items-center featured-leaderboard">
-          <span class="featured-badge">★ Featured ranking</span>
-          <label for="leanAllSolved" class="mb-3">Lean — all 672 solved (cheapest first)</label>
-          <table
-            id="leanAllSolved"
-            class="table table-responsive table-striped table-bordered flex-shrink-1 border border-success border-3"
-          ></table>
-        </div>
-        <div class="container-fluid d-flex flex-column align-items-center">
-          <label for="leanWithAnswer" style="font-size: 14px;" class="text-success mb-3">Lean with answer — answer placeholders pre-filled (out of 672)</label>
-          <table
-            id="leanWithAnswer"
-            class="table table-responsive table-striped table-bordered flex-shrink-1 border border-success border-3"
-          ></table>
-        </div>
-        <div class="container-fluid d-flex flex-column align-items-center">
-          <label for="leanNoAnswer" style="font-size: 14px;" class="text-success mb-1">Lean no answer — answer placeholders not provided (out of 672)</label>
-          <small class="text-muted mb-3">346 of the 672 problems contain an answer placeholder that the prover must infer.</small>
-          <table
-            id="leanNoAnswer"
-            class="table table-responsive table-striped table-bordered flex-shrink-1 border border-success border-3"
-          ></table>
-        </div>
-      </div>
-      <div id="otherLeaderboards" class="container-fluid d-none flex-row flex-nowrap">
-        <div class="container-fluid d-flex flex-column align-items-center">
-          <label for="isabelle" style="font-size: 14px;" class="text-success mb-3">Isabelle (out of 640)</label>
-          <table
-            id="isabelle"
-            class="table table-responsive table-striped table-bordered flex-shrink-1 border border-success border-3"
-          ></table>
-        </div>
-        <div class="container-fluid d-flex flex-column align-items-center">
-          <label for="coq" style="font-size: 14px;" class="text-success mb-3">Rocq (out of 412)</label>
-          <table
-            id="coq"
-            class="table table-responsive table-striped table-bordered flex-shrink-1 border border-success border-3"
-          ></table>
-        </div>
-      </div>
+      <table id="ranking" class="table table-striped table-bordered">
+        <caption class="caption-top pt-0" aria-live="polite"></caption>
+        <thead>
+          <tr><th>#</th><th>Method</th><th>Solved</th><th>Compute</th><th>Date added</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <section id="submission-policy">
+        <h2 class="h6 fw-bold">New submissions</h2>
+        We no longer accept harnesses that rely solely on off-the-shelf frontier models
+        from providers such as OpenAI, Anthropic, Meta, and Google DeepMind.
+        Simple harnesses are now easy to build, making it hard to tell how much the method adds to the underlying model.
+        Existing entries and submissions already under review are unaffected.
+        <a href="https://github.com/trishullab/PutnamBench#leaderboard-and-submissions">Submission guidelines</a>
+      </section>
       <div id="notes">
         <h3>📝 Notes</h3>
         <div class="inline-block mt-3">
           <ol>
             <li>
-              A method attached with a heart emoji (💚) is fully open-sourced, while a method attached with a blue heart emoji (💙) is partially open-sourced.
+              💚 marks fully open-source methods. 💙 marks partially open methods. Select <strong>All methods</strong> to see the full history.
             </li>
             <li>
               The no-answer variant removes answer clues and requires systems to infer answer placeholders where present. Results should identify the benchmark commit, any modified inputs, and the answer-faithfulness review procedure.
             </li>
             <li>
-              Some new problems have been added since original release, benchmarked methods have not been rerun on those problems, but PutnamBench version used in the eval is mentioned in the repo's `results.json`.
+              The Lean rankings cover up to 672 problems. Earlier evaluations may use smaller sets, and the repository has since grown. See <a href="results.json">results.json</a> for individual evaluation details.
             </li>
             <li>
               We are open to suggestions for better indicating the differing compute budgets of approaches on the leaderboard. Please reach out to us with your ideas!
@@ -233,182 +180,16 @@
     </div>
 
     <script>
-      const LeanWithAnswerTable = document.getElementById("leanWithAnswer");
-      const LeanNoAnswerTable = document.getElementById("leanNoAnswer");
-      const LeanAllSolvedTable = document.getElementById("leanAllSolved");
-      const IsabelleTable = document.getElementById("isabelle");
-      const CoqTable = document.getElementById("coq");
-      const LeanLeaderboards = document.getElementById("leanLeaderboards");
-      const OtherLeaderboards = document.getElementById("otherLeaderboards");
-      const LeanProverRadio = document.getElementById("leanProver");
-      const OtherProversRadio = document.getElementById("otherProvers");
-      // const chartDom = document.getElementById("chart");
-      // var chart = echarts.init(chartDom);
-
-      const dataUrl = "results.json";
-
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", "results.json", false); // false makes the request synchronous
-      xhr.send();
-
-      // const calcAverage = (a, b) => {
-      //   if (a == null || b == null) {
-      //     return null;
-      //   } else {
-      //     return parseFloat(((parseFloat(a) + parseFloat(b)) / 2).toFixed(1));
-      //   }
-      // };
-
-      var data;
-      /*
-      After calculating the average, the data should be like this:
-      data[Model]["pass@1"] = {
-        "humaneval": ...,
-        "mbpp": ...,
-        "humaneval+": ...,
-        "mbpp+": ...,
-        "average": ...,
-        "average+": ...,
-      }
-    */
-      if (xhr.status === 200) {
-        data = JSON.parse(xhr.responseText);
-        // Object.keys(data).forEach((key) => {
-        //   data[key]["pass@1"]["average"] = calcAverage(
-        //     data[key]["pass@1"]["humaneval"],
-        //     data[key]["pass@1"]["mbpp"],
-        //   );
-        //   data[key]["pass@1"]["average+"] = calcAverage(
-        //     data[key]["pass@1"]["humaneval+"],
-        //     data[key]["pass@1"]["mbpp+"],
-        //   );
-        // });
-        data = Object.keys(data).map((key) => {
-          return {
-            Model: key,
-            ...data[key],
-          };
-        });
-      } else {
-        // pop up error window
-        alert("Failed to load data from results.json");
-      }
-      const globalData = data;
-
-      // const clearChart = () => {
-      //   chartOption.xAxis.data = [];
-      //   chartOption.series[0].data = [];
-      //   chartOption.series[1].data = [];
-      //   chartOption.series[0].markLine.data = [];
-      //   chartOption.series[1].markLine.data = [];
-      // };
-
-      // var chartOption = {
-      //   legend: {
-      //     data: ["pass@1*"],
-      //   },
-      //   grid: {
-      //     left: "1%",
-      //     right: "4%",
-      //     bottom: "3%",
-      //     containLabel: true,
-      //   },
-      //   xAxis: {
-      //     name: "Act. Size",
-      //     type: "category",
-      //     boundaryGap: false,
-      //     data: [],
-      //     axisLabel: {
-      //       formatter: function (value) {
-      //         return value + "B";
-      //       },
-      //     },
-      //   },
-      //   yAxis: {
-      //     name: "PASS@1 (greedy decoding)",
-      //     type: "value",
-      //     show: true,
-      //     nameTextStyle: {
-      //       align: "left",
-      //     },
-      //     splitLine: {
-      //       show: true,
-      //       lineStyle: {
-      //         type: "dashed",
-      //       },
-      //     },
-      //   },
-      //   legend: {
-      //     data: ["base", "instructed"],
-      //     itemStyle: {
-      //       opacity: 1.0,
-      //     },
-      //   },
-      //   tooltip: {
-      //     trigger: "item",
-      //     axisPointer: {
-      //       type: "cross",
-      //     },
-      //   },
-      //   series: [
-      //     {
-      //       name: "base",
-      //       type: "scatter",
-      //       data: [],
-      //       itemStyle: {
-      //         color: "#91cc75",
-      //         opacity: 0.2,
-      //       },
-      //       emphasis: {
-      //         focus: "series",
-      //       },
-      //       lineStyle: {
-      //         width: 2,
-      //       },
-      //       markLine: {
-      //         symbol: "none",
-      //         emphasis: {
-      //           label: {
-      //             position: "middle",
-      //             formatter: function (params) {
-      //               return params.data.name;
-      //             },
-      //           },
-      //         },
-      //         data: [],
-      //       },
-      //     },
-      //     {
-      //       name: "instructed",
-      //       type: "scatter",
-      //       data: [],
-      //       itemStyle: {
-      //         color: "#5470c6",
-      //         opacity: 0.2,
-      //       },
-      //       emphasis: {
-      //         focus: "series",
-      //       },
-      //       lineStyle: {
-      //         width: 2,
-      //       },
-      //       markLine: {
-      //         symbol: "none",
-      //         emphasis: {
-      //           label: {
-      //             position: "middle",
-      //             formatter: function (params) {
-      //               return params.data.name;
-      //             },
-      //           },
-      //         },
-      //         data: [],
-      //       },
-      //     },
-      //   ],
-      // };
-
-      const theaders = ["Model", "num-solved", "compute", "date added"];
+      const track = document.getElementById("track");
+      const fullyOpen = document.getElementById("fullyOpen");
+      const table = document.getElementById("ranking");
+      const descriptions = {
+        "lean-wsolution": "672 problems. Answers are supplied where applicable.",
+        "lean-nosolution": "346 of the 672 problems require inferring an answer.",
+        leanAllSolved: "Both Lean tracks, ordered by reported cost per problem, cheapest first.",
+        "isabelle-wsolution": "640 problems.",
+        "coq-wsolution": "412 problems.",
+      };
 
       const reportedCost = (row) => {
         const budget = row["condensed-compute-budget"] || "";
@@ -425,11 +206,11 @@
         return Number.POSITIVE_INFINITY;
       };
 
-      // score: 'average', 'humaneval', 'mbpp', 'humaneval+', 'mbpp+'
-      const displayTable = (table, score, options = {}) => {
-        const scoreKeys = Array.isArray(score) ? score : [score];
-        // filter out Null
-        data = globalData
+      function renderRankings(results) {
+        const byCost = track.value === "leanAllSolved";
+        const scoreKeys = byCost ? ["lean-nosolution", "lean-wsolution"] : [track.value];
+        const data = results
+          .filter((row) => !fullyOpen.checked || row["open-data"] === "FULL")
           .map((row) => ({
             ...row,
             selectedScore: scoreKeys.find((key) => row["num-solved"][key] != null),
@@ -438,11 +219,10 @@
             return row.selectedScore != null;
           })
           .filter((row) => {
-            return !options.allLeanSolved ||
-              row["num-solved"][row.selectedScore] == 672;
+            return !byCost || row["num-solved"][row.selectedScore] === 672;
           })
           .sort((a, b) => {
-            if (options.cheap) {
+            if (byCost) {
               const costA = reportedCost(a);
               const costB = reportedCost(b);
               if (Number.isFinite(costA) && !Number.isFinite(costB)) return -1;
@@ -458,209 +238,54 @@
             const dateB = b["date-added"] || "9999-12-31";
             return dateA.localeCompare(dateB);
           });
-        var thead = document.createElement("thead");
-        var headerRow = document.createElement("tr");
-        // add rank
-        var th = document.createElement("th");
-        th.textContent = "#";
-        headerRow.appendChild(th);
-        // headers
-        theaders.forEach(function (header) {
-          var th = document.createElement("th");
-          th.textContent = header;
-          headerRow.appendChild(th);
+        const scope = fullyOpen.checked ? "Fully open source" : "All methods";
+        table.caption.textContent = scope + " · " + descriptions[track.value];
+        const body = table.tBodies[0];
+        body.replaceChildren();
+        data.forEach((row, index) => {
+          const tr = body.insertRow();
+          tr.insertCell().textContent = index + 1;
+          const method = tr.insertCell();
+          const link = document.createElement("a");
+          link.href = row.link;
+          link.textContent = row.Model;
+          method.append(link);
+          if (row["open-data"] === "FULL") method.append(" 💚");
+          if (row["open-data"] === "PARTIAL") method.append(" 💙");
+          const date = row["date-added"] || "";
+          const mobileDate = document.createElement("div");
+          mobileDate.className = "mobile-date text-muted";
+          mobileDate.textContent = date;
+          method.append(mobileDate);
+          const solved = tr.insertCell();
+          solved.className = "text-success";
+          solved.textContent = row["num-solved"][row.selectedScore];
+          tr.insertCell().textContent = row["condensed-compute-budget"];
+          tr.insertCell().textContent = date;
         });
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
 
-        var tbody = document.createElement("tbody");
-        // add rank
-        var rank = 1;
-        data.forEach((row) => {
-          var dataRow = document.createElement("tr");
-          var rankCell = document.createElement("td");
-          rankCell.textContent = rank;
-          dataRow.appendChild(rankCell);
-          var modelCell = document.createElement("td");
-          // TODO: When more models are added, include the emojis
-          // if (rank == 1) {
-          //   modelCell.textContent = "🥇 ";
-          // } else if (rank == 2) {
-          //   modelCell.textContent = "🥈 ";
-          // } else if (rank == 3) {
-          //   modelCell.textContent = "🥉 ";
-          // } else {
-          //   modelCell.textContent = "";
-          // }
-          rank++;
-          var modelLink = document.createElement("a");
-          modelLink.href = row["link"];
-          modelLink.textContent = row["Model"];
-          modelLink.classList.add("link-underline-primary");
-          modelLink.classList.add("text-nowrap");
-          modelCell.appendChild(modelLink);
-          modelCell.classList.add("d-flex");
-          modelCell.classList.add("flex-nowrap");
-          // var prompted = row["prompted"];
-          var opendata = row["open-data"];
-          // if (prompted) {
-          //   // add a symbol to indicate the model is prompted
-          //   var promptedSymbol = document.createElement("span");
-          //   promptedSymbol.textContent = "✨";
-          //   modelCell.appendChild(promptedSymbol);
-          // }
-          if (opendata.toUpperCase() == "FULL") {
-            // add a symbol to indicate the model is fully open-sourced
-            var promptedSymbol = document.createElement("span");
-            promptedSymbol.textContent = "💚";
-            modelCell.appendChild(promptedSymbol);
-          } else if (opendata.toUpperCase() == "PARTIAL") {
-            // add a symbol to indicate the model is partially open-sourced
-            // i.e., a subset of the model implementation is close-sourced
-            var promptedSymbol = document.createElement("span");
-            promptedSymbol.textContent = "💙";
-            modelCell.appendChild(promptedSymbol);
-          }
-          dataRow.appendChild(modelCell);
-          var solvedCell = document.createElement("td");
-          // if (table == originTable) {
-          //   passCell.classList.add("text-danger");
-          // } else if (table == plusedTable) {
-          //   passCell.textContent = "⚡";
-          //   passCell.classList.add("text-success");
-          // }
-          if (row["num-solved"][row.selectedScore] != "NONE") {
-            solvedCell.classList.add("text-success");
-            solvedCell.textContent = ""+row["num-solved"][row.selectedScore];
-          }
-          var computeCell = document.createElement("td");
-          computeCell.textContent = row["condensed-compute-budget"];
-          var dateCell = document.createElement("td");
-          dateCell.textContent = row["date-added"] || "";
-          dataRow.appendChild(solvedCell);
-          dataRow.appendChild(computeCell);
-          dataRow.appendChild(dateCell);
-          tbody.appendChild(dataRow);
-        });
-        table.appendChild(tbody);
-      };
+        if (!data.length) {
+          const empty = body.insertRow().insertCell();
+          empty.colSpan = table.tHead.rows[0].cells.length;
+          empty.textContent = "No results for this selection yet.";
+        }
+      }
 
-      // const displayChart = (score) => {
-      //   // sort first
-      //   const data = globalData
-      //     .filter((model) => {
-      //       return model["pass@1"][score] != null;
-      //     })
-      //     .sort((a, b) => {
-      //       return b["pass@1"][score] - a["pass@1"][score];
-      //     });
+      async function loadRankings() {
+        try {
+          const response = await fetch("results.json");
+          if (!response.ok) throw new Error(response.statusText);
+          const data = await response.json();
+          const results = Object.entries(data).map(([Model, row]) => ({ Model, ...row }));
+          document.querySelector(".ranking-controls").addEventListener("change", () => renderRankings(results));
+          renderRankings(results);
+        } catch (error) {
+          table.caption.textContent = "Could not load results. Please try again later.";
+          console.error(error);
+        }
+      }
 
-      //   const sizeList = [
-      //     ...new Set(
-      //       data
-      //         .filter((model) => model["size"] != null)
-      //         .map((model) => Math.round(model["size"])),
-      //     ),
-      //   ].sort((a, b) => {
-      //     return a - b;
-      //   });
-
-      //   chartOption.xAxis.data = sizeList;
-      //   chartOption.yAxis.max =
-      //     1 + Math.max(...data.map((model) => model["pass@1"][score]));
-
-      //   const nonPromptedModels = data.filter(
-      //     (model) => model["prompted"] == false,
-      //   );
-      //   const promptedModels = data.filter(
-      //     (model) => model["prompted"] == true,
-      //   );
-
-      //   [nonPromptedModels, promptedModels].forEach((series, idx) => {
-      //     series.forEach((model) => {
-      //       if (model["size"] == null) {
-      //         chartOption.series[idx].markLine.data.push({
-      //           name: model["Model"],
-      //           yAxis: model["pass@1"][score],
-      //         });
-      //       } else {
-      //         chartOption.series[idx].data.push({
-      //           name: model["Model"],
-      //           value: [`${Math.round(model["size"])}`, model["pass@1"][score]],
-      //         });
-      //       }
-      //     });
-      //   });
-
-      //   const offsets = [[50, 0]]
-      //     .concat(Array.from({ length: sizeList.length - 2 }, () => [0, 0]))
-      //     .concat([[-50, 0]]);
-      //   sizeList.forEach((size, idx) => {
-      //     const bestNonPromptedModel = nonPromptedModels
-      //       .filter((model) => Math.round(model["size"]) == size)
-      //       .sort((a, b) => {
-      //         return b["pass@1"][score] - a["pass@1"][score];
-      //       })[0];
-      //     const bestPromptedModel = promptedModels
-      //       .filter((model) => Math.round(model["size"]) == size)
-      //       .sort((a, b) => {
-      //         return b["pass@1"][score] - a["pass@1"][score];
-      //       })[0];
-      //     const hightLightBest = (series, model) => {
-      //       const point = chartOption.series[series].data.find(
-      //         (point) => point.name == model["Model"],
-      //       );
-      //       point.itemStyle = {
-      //         opacity: 1.0,
-      //       };
-      //       point.label = {
-      //         show: true,
-      //         position: "top",
-      //         offset: offsets[idx],
-      //         formatter: function (params) {
-      //           return params.data.name;
-      //         },
-      //         color: "inherit",
-      //       };
-      //     };
-      //     if (bestNonPromptedModel) {
-      //       hightLightBest(0, bestNonPromptedModel);
-      //     }
-      //     if (bestPromptedModel) {
-      //       hightLightBest(1, bestPromptedModel);
-      //     }
-      //   });
-
-      //   chart.setOption(chartOption);
-      // };
-
-      displayTable(
-        LeanAllSolvedTable,
-        ["lean-nosolution", "lean-wsolution"],
-        { allLeanSolved: true, cheap: true },
-      );
-      displayTable(LeanWithAnswerTable, "lean-wsolution");
-      displayTable(LeanNoAnswerTable, "lean-nosolution");
-      displayTable(IsabelleTable, "isabelle-wsolution");
-      displayTable(CoqTable, "coq-wsolution");
-
-      LeanProverRadio.addEventListener("click", function () {
-        LeanLeaderboards.classList.remove("d-none");
-        LeanLeaderboards.classList.add("d-flex");
-        OtherLeaderboards.classList.add("d-none");
-        OtherLeaderboards.classList.remove("d-flex");
-      });
-
-      OtherProversRadio.addEventListener("click", function () {
-        LeanLeaderboards.classList.add("d-none");
-        LeanLeaderboards.classList.remove("d-flex");
-        OtherLeaderboards.classList.remove("d-none");
-        OtherLeaderboards.classList.add("d-flex");
-      });
-
-      // window.addEventListener("resize", () => {
-      //   this.chart.resize();
-      // });
+      loadRankings();
     </script>
   </body>
 </html>
