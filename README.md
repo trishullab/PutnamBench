@@ -14,7 +14,7 @@ PutnamBench includes factored solutions for problems which require exhibiting a 
 
 ## Leaderboard and submissions
 
-The [**PutnamBench leaderboard**](https://trishullab.github.io/PutnamBench/leaderboard.html) features fully open-source methods by default. Select **All methods** to compare them with partially open and closed systems.
+The [**PutnamBench leaderboard**](https://trishullab.github.io/PutnamBench/leaderboard.html) features fully open-source Lean methods alongside the complete ranking. The same page lists results by cost, Lean without answers, Isabelle, and Rocq.
 
 **New submissions that rely solely on off-the-shelf frontier models are no longer eligible.** This includes harnesses that only prompt, retry, or route between frontier models from providers such as OpenAI, Anthropic, Meta, and Google DeepMind. Publishing the harness alone does not change eligibility.
 

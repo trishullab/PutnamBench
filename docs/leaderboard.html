@@ -27,44 +27,73 @@
       }
 
       #content {
-        max-width: 1160px;
+        max-width: 1520px;
         padding: 0 1rem 2rem;
       }
 
-      .ranking-controls {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.75rem;
+      nav {
+        font-size: 0.875rem;
+        gap: 0.4rem 1rem;
+      }
+
+      #rankings {
+        display: grid;
         width: 100%;
+        gap: 1.5rem;
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .ranking-controls select {
-        width: auto;
-        max-width: 100%;
+      @media (min-width: 1100px) {
+        #rankings {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto 1fr;
+        }
+
+        #leanWithAnswer {
+          grid-column: 2;
+          grid-row: 1 / 3;
+        }
       }
 
-      #ranking {
-        font-size: 0.9rem;
+      #rankings section {
+        scroll-margin-top: 1rem;
+      }
+
+      #rankings h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
         margin: 0;
       }
 
-      #ranking th {
+      #rankings table {
+        font-size: 0.85rem;
+        margin: 0;
+      }
+
+      #rankings th {
+        background: #eef1f4;
+      }
+
+      #fullyOpen h2 {
+        color: #12633f;
+      }
+
+      #fullyOpen table {
+        border-top: 3px solid #198754;
+      }
+
+      #fullyOpen th {
         background: #e6f4ec;
       }
 
-      #ranking td:nth-child(2) {
-        width: 34%;
+      #rankings td:nth-child(2) {
+        width: 40%;
       }
 
-      #ranking td:nth-child(2),
-      #ranking td:nth-child(4) {
+      #rankings td:nth-child(2),
+      #rankings td:nth-child(4) {
         overflow-wrap: anywhere;
-      }
-
-      #ranking td:last-child {
-        white-space: nowrap;
       }
 
       #submission-policy {
@@ -93,22 +122,12 @@
           justify-content: center;
         }
 
-        #ranking {
+        #rankings table {
           font-size: 0.75rem;
         }
 
-        #ranking th, #ranking td {
+        #rankings th, #rankings td {
           padding: 0.4rem 0.25rem;
-        }
-
-        #ranking th:nth-child(5), #ranking td:nth-child(5) {
-          display: none;
-        }
-      }
-
-      @media (min-width: 661px) {
-        .mobile-date {
-          display: none;
         }
       }
     </style>
@@ -120,33 +139,50 @@
       class="container-fluid d-flex flex-column align-items-center gap-3"
     >
       <h1 class="text-center mt-4">🏆 PutnamBench Leaderboard</h1>
+      <nav class="d-flex flex-wrap justify-content-center" aria-label="Rankings">
+        <a href="#fullyOpen" class="text-success fw-bold">Fully open source</a>
+        <a href="#leanWithAnswer">All methods</a>
+        <a href="#leanAllSolved">By cost</a>
+        <a href="#leanNoAnswer">Without answers</a>
+        <a href="#isabelle">Isabelle</a>
+        <a href="#coq">Rocq</a>
+      </nav>
       <div class="d-flex gap-3 small">
         <a href="https://github.com/trishullab/PutnamBench">GitHub</a>
         <a href="https://arxiv.org/abs/2407.11214">Paper</a>
         <a href="#submission-policy">Submission policy</a>
       </div>
-      <div class="ranking-controls">
-        <div class="btn-group btn-group-sm" role="group" aria-label="Method visibility">
-          <input type="radio" class="btn-check" name="visibility" id="fullyOpen" checked />
-          <label class="btn btn-outline-success" for="fullyOpen">Fully open source</label>
-          <input type="radio" class="btn-check" name="visibility" id="allMethods" />
-          <label class="btn btn-outline-success" for="allMethods">All methods</label>
+      <div id="rankings">
+        <section id="fullyOpen">
+          <h2>💚 Fully open source</h2>
+          <table><caption>Lean with answers · 672 problems</caption></table>
+        </section>
+        <section id="leanWithAnswer">
+          <h2>All methods</h2>
+          <table><caption>Lean with answers · 672 problems</caption></table>
+        </section>
+        <div class="d-flex flex-column gap-4">
+          <section id="leanAllSolved">
+            <h2>Lean · All 672 solved</h2>
+            <table><caption>Both Lean tracks, lowest reported cost per problem first.</caption></table>
+          </section>
+          <section id="leanNoAnswer">
+            <h2>Lean without answers</h2>
+            <table><caption>346 of the 672 problems require inferring an answer.</caption></table>
+          </section>
+          <section id="isabelle">
+            <h2>Isabelle</h2>
+            <table><caption>640 problems</caption></table>
+          </section>
+          <section id="coq">
+            <h2>Rocq</h2>
+            <table><caption>412 problems</caption></table>
+          </section>
         </div>
-        <select id="track" class="form-select form-select-sm" aria-label="Leaderboard track">
-          <option value="lean-wsolution">Lean with answers</option>
-          <option value="lean-nosolution">Lean without answers</option>
-          <option value="leanAllSolved">Lean · all 672 solved by cost</option>
-          <option value="isabelle-wsolution">Isabelle</option>
-          <option value="coq-wsolution">Rocq</option>
-        </select>
       </div>
-      <table id="ranking" class="table table-striped table-bordered">
-        <caption class="caption-top pt-0" aria-live="polite"></caption>
-        <thead>
-          <tr><th>#</th><th>Method</th><th>Solved</th><th>Compute</th><th>Date added</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <template id="columns">
+        <tr><th scope="col">#</th><th scope="col">Method</th><th scope="col">Solved</th><th scope="col">Compute</th></tr>
+      </template>
       <section id="submission-policy">
         <h2 class="h6 fw-bold">New submissions</h2>
         We no longer accept harnesses that rely solely on off-the-shelf frontier models
@@ -160,7 +196,7 @@
         <div class="inline-block mt-3">
           <ol>
             <li>
-              💚 marks fully open-source methods. 💙 marks partially open methods. Select <strong>All methods</strong> to see the full history.
+              💚 marks fully open-source methods. 💙 marks partially open methods. Dates show when each result was added.
             </li>
             <li>
               The no-answer variant removes answer clues and requires systems to infer answer placeholders where present. Results should identify the benchmark commit, any modified inputs, and the answer-faithfulness review procedure.
@@ -180,17 +216,6 @@
     </div>
 
     <script>
-      const track = document.getElementById("track");
-      const fullyOpen = document.getElementById("fullyOpen");
-      const table = document.getElementById("ranking");
-      const descriptions = {
-        "lean-wsolution": "672 problems. Answers are supplied where applicable.",
-        "lean-nosolution": "346 of the 672 problems require inferring an answer.",
-        leanAllSolved: "Both Lean tracks, ordered by reported cost per problem, cheapest first.",
-        "isabelle-wsolution": "640 problems.",
-        "coq-wsolution": "412 problems.",
-      };
-
       const reportedCost = (row) => {
         const budget = row["condensed-compute-budget"] || "";
         const mean = budget.match(/\b(?:avg|average|mean)\s*\$\s*([\d,.]+)/i);
@@ -206,21 +231,17 @@
         return Number.POSITIVE_INFINITY;
       };
 
-      function renderRankings(results) {
-        const byCost = track.value === "leanAllSolved";
-        const scoreKeys = byCost ? ["lean-nosolution", "lean-wsolution"] : [track.value];
+      function renderRanking(id, results, scoreKeys, byCost = false) {
+        const table = document.querySelector(`#${id} table`);
+        table.className = "table table-striped table-bordered caption-top";
+        table.createTHead().append(document.getElementById("columns").content.cloneNode(true));
         const data = results
-          .filter((row) => !fullyOpen.checked || row["open-data"] === "FULL")
           .map((row) => ({
             ...row,
             selectedScore: scoreKeys.find((key) => row["num-solved"][key] != null),
           }))
-          .filter((row) => {
-            return row.selectedScore != null;
-          })
-          .filter((row) => {
-            return !byCost || row["num-solved"][row.selectedScore] === 672;
-          })
+          .filter((row) => row.selectedScore != null)
+          .filter((row) => !byCost || row["num-solved"][row.selectedScore] === 672)
           .sort((a, b) => {
             if (byCost) {
               const costA = reportedCost(a);
@@ -238,10 +259,7 @@
             const dateB = b["date-added"] || "9999-12-31";
             return dateA.localeCompare(dateB);
           });
-        const scope = fullyOpen.checked ? "Fully open source" : "All methods";
-        table.caption.textContent = scope + " · " + descriptions[track.value];
-        const body = table.tBodies[0];
-        body.replaceChildren();
+        const body = table.createTBody();
         data.forEach((row, index) => {
           const tr = body.insertRow();
           tr.insertCell().textContent = index + 1;
@@ -252,22 +270,22 @@
           method.append(link);
           if (row["open-data"] === "FULL") method.append(" 💚");
           if (row["open-data"] === "PARTIAL") method.append(" 💙");
-          const date = row["date-added"] || "";
-          const mobileDate = document.createElement("div");
-          mobileDate.className = "mobile-date text-muted";
-          mobileDate.textContent = date;
-          method.append(mobileDate);
+          if (row["date-added"]) {
+            const date = document.createElement("time");
+            date.className = "d-block small text-muted";
+            date.textContent = row["date-added"];
+            method.append(date);
+          }
           const solved = tr.insertCell();
           solved.className = "text-success";
           solved.textContent = row["num-solved"][row.selectedScore];
           tr.insertCell().textContent = row["condensed-compute-budget"];
-          tr.insertCell().textContent = date;
         });
 
         if (!data.length) {
           const empty = body.insertRow().insertCell();
           empty.colSpan = table.tHead.rows[0].cells.length;
-          empty.textContent = "No results for this selection yet.";
+          empty.textContent = "No results yet.";
         }
       }
 
@@ -277,10 +295,15 @@
           if (!response.ok) throw new Error(response.statusText);
           const data = await response.json();
           const results = Object.entries(data).map(([Model, row]) => ({ Model, ...row }));
-          document.querySelector(".ranking-controls").addEventListener("change", () => renderRankings(results));
-          renderRankings(results);
+          const open = results.filter((row) => row["open-data"] === "FULL");
+          renderRanking("fullyOpen", open, ["lean-wsolution"]);
+          renderRanking("leanWithAnswer", results, ["lean-wsolution"]);
+          renderRanking("leanAllSolved", results, ["lean-nosolution", "lean-wsolution"], true);
+          renderRanking("leanNoAnswer", results, ["lean-nosolution"]);
+          renderRanking("isabelle", results, ["isabelle-wsolution"]);
+          renderRanking("coq", results, ["coq-wsolution"]);
         } catch (error) {
-          table.caption.textContent = "Could not load results. Please try again later.";
+          document.getElementById("rankings").textContent = "Could not load results. Please try again later.";
           console.error(error);
         }
       }
