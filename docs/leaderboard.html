@@ -27,7 +27,7 @@
       }
 
       #content {
-        max-width: 1520px;
+        max-width: 1800px;
         padding: 0 1rem 2rem;
       }
 
@@ -46,12 +46,18 @@
 
       @media (min-width: 1100px) {
         #rankings {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 2rem 1rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           grid-template-rows: auto 1fr;
         }
 
+        #fullyOpen {
+          grid-column: 1;
+          grid-row: 1 / 3;
+        }
+
         #leanWithAnswer {
-          grid-column: 2;
+          grid-column: 3;
           grid-row: 1 / 3;
         }
       }
@@ -92,7 +98,7 @@
       }
 
       #rankings td:nth-child(2),
-      #rankings td:nth-child(4) {
+      #rankings td:last-child {
         overflow-wrap: anywhere;
       }
 
@@ -117,17 +123,21 @@
         #content {
           padding: 0 0.5rem 1rem;
         }
+      }
 
-        .ranking-controls {
-          justify-content: center;
-        }
-
+      @media (max-width: 660px), (min-width: 1100px) and (max-width: 1499px) {
         #rankings table {
-          font-size: 0.75rem;
+          font-size: 0.8rem;
         }
 
         #rankings th, #rankings td {
-          padding: 0.4rem 0.25rem;
+          padding: 0.4rem 0.3rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        #rankings table {
+          font-size: 0.75rem;
         }
       }
     </style>
@@ -141,8 +151,8 @@
       <h1 class="text-center mt-4">🏆 PutnamBench Leaderboard</h1>
       <nav class="d-flex flex-wrap justify-content-center" aria-label="Rankings">
         <a href="#fullyOpen" class="text-success fw-bold">Fully open source</a>
-        <a href="#leanWithAnswer">All methods</a>
         <a href="#leanAllSolved">By cost</a>
+        <a href="#leanWithAnswer">All methods</a>
         <a href="#leanNoAnswer">Without answers</a>
         <a href="#isabelle">Isabelle</a>
         <a href="#coq">Rocq</a>
@@ -157,15 +167,15 @@
           <h2>💚 Fully open source</h2>
           <table><caption>Lean with answers · 672 problems</caption></table>
         </section>
+        <section id="leanAllSolved">
+          <h2>By cost</h2>
+          <table><caption>Lean · All 672 solved · Cheapest first</caption></table>
+        </section>
         <section id="leanWithAnswer">
           <h2>All methods</h2>
           <table><caption>Lean with answers · 672 problems</caption></table>
         </section>
         <div class="d-flex flex-column gap-4">
-          <section id="leanAllSolved">
-            <h2>Lean · All 672 solved</h2>
-            <table><caption>Both Lean tracks, lowest reported cost per problem first.</caption></table>
-          </section>
           <section id="leanNoAnswer">
             <h2>Lean without answers</h2>
             <table><caption>346 of the 672 problems require inferring an answer.</caption></table>
@@ -183,6 +193,9 @@
       <template id="columns">
         <tr><th scope="col">#</th><th scope="col">Method</th><th scope="col">Solved</th><th scope="col">Compute</th></tr>
       </template>
+      <template id="cost-columns">
+        <tr><th scope="col">#</th><th scope="col">Method</th><th scope="col">Cost per problem</th></tr>
+      </template>
       <section id="submission-policy">
         <h2 class="h6 fw-bold">New submissions</h2>
         We no longer accept harnesses that rely solely on off-the-shelf frontier models
@@ -197,6 +210,9 @@
           <ol>
             <li>
               💚 marks fully open-source methods. 💙 marks partially open methods. Dates show when each result was added.
+            </li>
+            <li>
+              The cost ranking includes methods that solved all 672 problems in either Lean track. Methods without a reported dollar cost appear last.
             </li>
             <li>
               The no-answer variant removes answer clues and requires systems to infer answer placeholders where present. Results should identify the benchmark commit, any modified inputs, and the answer-faithfulness review procedure.
@@ -234,14 +250,17 @@
       function renderRanking(id, results, scoreKeys, byCost = false) {
         const table = document.querySelector(`#${id} table`);
         table.className = "table table-striped table-bordered caption-top";
-        table.createTHead().append(document.getElementById("columns").content.cloneNode(true));
+        const columns = document.getElementById(byCost ? "cost-columns" : "columns");
+        table.createTHead().append(columns.content.cloneNode(true));
         const data = results
           .map((row) => ({
             ...row,
-            selectedScore: scoreKeys.find((key) => row["num-solved"][key] != null),
+            selectedScore: scoreKeys.find((key) => {
+              const score = row["num-solved"][key];
+              return byCost ? score === 672 : score != null;
+            }),
           }))
           .filter((row) => row.selectedScore != null)
-          .filter((row) => !byCost || row["num-solved"][row.selectedScore] === 672)
           .sort((a, b) => {
             if (byCost) {
               const costA = reportedCost(a);
@@ -276,10 +295,16 @@
             date.textContent = row["date-added"];
             method.append(date);
           }
-          const solved = tr.insertCell();
-          solved.className = "text-success";
-          solved.textContent = row["num-solved"][row.selectedScore];
-          tr.insertCell().textContent = row["condensed-compute-budget"];
+          if (!byCost) {
+            const solved = tr.insertCell();
+            solved.className = "text-success";
+            solved.textContent = row["num-solved"][row.selectedScore];
+          }
+          const budget = row["condensed-compute-budget"];
+          const costMissing = byCost && !Number.isFinite(reportedCost(row));
+          tr.insertCell().textContent = costMissing
+            ? ["Cost unreported", budget].filter(Boolean).join(" · ")
+            : budget;
         });
 
         if (!data.length) {
@@ -297,8 +322,8 @@
           const results = Object.entries(data).map(([Model, row]) => ({ Model, ...row }));
           const open = results.filter((row) => row["open-data"] === "FULL");
           renderRanking("fullyOpen", open, ["lean-wsolution"]);
-          renderRanking("leanWithAnswer", results, ["lean-wsolution"]);
           renderRanking("leanAllSolved", results, ["lean-nosolution", "lean-wsolution"], true);
+          renderRanking("leanWithAnswer", results, ["lean-wsolution"]);
           renderRanking("leanNoAnswer", results, ["lean-nosolution"]);
           renderRanking("isabelle", results, ["isabelle-wsolution"]);
           renderRanking("coq", results, ["coq-wsolution"]);
