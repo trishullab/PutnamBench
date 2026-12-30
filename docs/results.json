@@ -615,13 +615,10 @@
             "coq-wsolution": 412
         },
         "score-notes": {
-            "coq-wsolution": {
-                "text": "317 original + 95 corrected",
-                "link": "https://github.com/trishullab/PutnamBench/pull/383"
-            }
+            "coq-wsolution": "317 original + 95 corrected"
         },
         "size": 0,
         "condensed-compute-budget": "~11 hours, 5.7M output tokens",
-        "note": "Will Mitchell (House of Vibe) reports that Claude proved 317 Rocq statements unchanged from 5fb50bb and 95 with the corrections merged in #383. The maintainers independently verified all 412 proofs with Coq 8.18.0 and coqchk. Reported usage includes statement corrections and verification on a flat-rate Claude subscription."
+        "note": "Will Mitchell (House of Vibe) reports that Claude proved 317 Rocq statements unchanged from 5fb50bb and 95 corrected statements. The maintainers independently verified all 412 proofs with Coq 8.18.0 and coqchk. Reported usage includes statement corrections and verification on a flat-rate Claude subscription."
     }
 }
