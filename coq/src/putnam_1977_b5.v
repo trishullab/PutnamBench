@@ -12,6 +12,6 @@ Theorem putnam_1977_b5
     (a : seq R)
     (A : R)
     (ha : gt (size a) 1)
-    (hA : A + \sum_(i <- a) (i ^+ 2) <= 1/((size a)%:R - 1) * (\sum_(i <- a) i) ^+ 2)
+    (hA : A + \sum_(i <- a) (i ^+ 2) < 1/((size a)%:R - 1) * (\sum_(i <- a) i) ^+ 2)
     : pairwise (fun x y => A < 2 * x * y) a.
 Proof. Admitted.

@@ -16,8 +16,8 @@ Definition putnam_1965_b4_solution : ((((R -> R) -> (R -> R)) * ((R -> R) -> (R 
 ((fun h : R -> R => (fun x : R => h x + x), fun h : R -> R => (fun x => h x + 1)), ([set x : R | x >= 0], @Num.sqrt R)).
 Theorem putnam_1965_b4
     (f u v : nat -> R -> R)
-    (hu : forall n : nat, gt n 0 -> forall x : R, u n x = \sum_(0 <= i < n%/2 .+1) ('C(n, 2 * i)%:R * x^i))
-    (hv : forall n : nat, gt n 0 -> forall x : R, v n x = \sum_(0 <= i < (n.-1)%/2 .+1) ('C(n, 2 * (i.+1))%:R * x^i))
+    (hu : forall n : nat, gt n 0 -> forall x : R, u n x = \sum_(0 <= i < (n%/2).+1) ('C(n, 2 * i)%:R * x^i))
+    (hv : forall n : nat, gt n 0 -> forall x : R, v n x = \sum_(0 <= i < ((n.-1)%/2).+1) ('C(n, (2 * i).+1)%:R * x^i))
     (hf : forall n : nat, gt n 0 -> forall x : R, f n x = u n x / v n x)
     (n : nat)
     (hn : gt n 0)

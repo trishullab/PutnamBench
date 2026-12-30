@@ -15,5 +15,5 @@ Theorem putnam_1966_a3
     (x : nat -> R)
     (hx1 : 0 < x 1%nat /\ x 1%nat < 1)
     (hxi : forall n : nat, ge n 1 -> x (n.+1) = x n * (1 - x n))
-    : (fun n : nat => n%:R * x n) @ \oo --> 1.
+    : (fun n : nat => n%:R * x n) @ \oo --> (1 : R).
 Proof. Admitted.
