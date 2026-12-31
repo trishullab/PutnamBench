@@ -180,8 +180,7 @@
             There are 684 problems formalized in Lean 4, 640 formalized in Isabelle, and 412 formalized in Coq.
           </p>
           <p>
-            Proving the theorems requires significant problem-solving ability and proficiency in a broad range of topics taught in undergraduate mathematics courses. We use PutnamBench to evaluate several established neural and symbolic theorem-provers. 
-            These approaches can only solve a handful of the PutnamBench problems, establishing the benchmark as a difficult open challenge for research on neural theorem-proving.
+            Proving the theorems requires significant problem-solving ability and proficiency in a broad range of topics taught in undergraduate mathematics courses. In the original PutnamBench evaluation, the neural and symbolic theorem provers we tested solved only a handful of problems.
           </p>
         </div>
       </div>
@@ -265,14 +264,17 @@
         <h2 class="title is-3">Evaluations & Leaderboard</h2>
         <div class="content has-text-justified">
           <p>
-            We perform evaluations with some recent models, as described in the <a href="https://arxiv.org/pdf/2407.11214">paper</a>. 
-            We find that <b>PutnamBench is hard</b>, with an aggregation of all methodologies tried unable to successfully prove even 1% of theorems. 
-            In particular, few-shot GPT-4o solves <b>only a single problem</b> in each language when allotted 10 attempts. 
-            PutnamBench highlights several deficiencies of large language models (LLMs): weak ability to (1) perform precise logical reasoning, (2) operate in low-resource languages.
+            The <a href="leaderboard.html"><strong>PutnamBench leaderboard</strong></a> features
+            three Lean rankings covering fully open-source methods, the cost of solving all 672 problems,
+            and all methods with answers provided. The page also lists results for Lean without answers,
+            Isabelle, and Rocq. Our <a href="https://arxiv.org/pdf/2407.11214">paper</a>
+            describes the original evaluation, in which the combined methods solved fewer than 1% of theorems.
           </p>
           <p>
-            We are actively maintaining a <a href="https://trishullab.github.io/PutnamBench/leaderboard.html">leaderboard</a> to keep track of progress from upcoming approaches for neural-theorem proving. We will be incorporating results which are accompanied by a research publication (or arxiv preprint) detailing the general methodology.
-          </p> 
+            New submissions that rely solely on off-the-shelf frontier models are no longer eligible.
+            Read the <a href="https://github.com/trishullab/PutnamBench#leaderboard-and-submissions">submission guidelines</a>
+            before preparing an entry.
+          </p>
         </div>  
       </div>
     </div>
