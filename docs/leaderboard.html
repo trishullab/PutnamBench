@@ -299,6 +299,13 @@
             const solved = tr.insertCell();
             solved.className = "text-success";
             solved.textContent = row["num-solved"][row.selectedScore];
+            const note = row["score-notes"]?.[row.selectedScore];
+            if (note) {
+              const breakdown = document.createElement("small");
+              breakdown.className = "d-block";
+              breakdown.textContent = note;
+              solved.append(breakdown);
+            }
           }
           const budget = row["condensed-compute-budget"];
           const costMissing = byCost && !Number.isFinite(reportedCost(row));
