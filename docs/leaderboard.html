@@ -532,6 +532,13 @@
           if (row["num-solved"][row.selectedScore] != "NONE") {
             solvedCell.classList.add("text-success");
             solvedCell.textContent = ""+row["num-solved"][row.selectedScore];
+            const note = row["score-notes"]?.[row.selectedScore];
+            if (note) {
+              const breakdown = document.createElement("small");
+              breakdown.classList.add("d-block");
+              breakdown.textContent = note;
+              solvedCell.appendChild(breakdown);
+            }
           }
           var computeCell = document.createElement("td");
           computeCell.textContent = row["condensed-compute-budget"];

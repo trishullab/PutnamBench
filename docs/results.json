@@ -606,5 +606,19 @@
         "size": 0,
         "condensed-compute-budget": "Mean $0.44/problem ($297.67 total)",
         "note": "Zenkit Labs (led by Weiyang Wang / weiyangzen): 672/672 (100.0%) Lean problems solved in strict no-answer mode (346 answer-placeholder [246 abbrev + 100 noncomputable abbrev], 326 proof-only) on PutnamBench commit 5fb50bbcdc24954889e571005dee91c199384360 (Lean v4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474) with ZERO statement or formalization edits (bench_clean_after=true). Following maintainer review of v3.6 catching missed `-- <answer>` stripping on the 100 `noncomputable abbrev` declarations (and our self-audit catching 46 additional plain `abbrev` tasks whose W4B shard brief printed raw file paths), we patched all stripping/shard/verifier bugs with exhaustive 346/346 regression tests and re-solved all 146 potentially exposed problems completely from scratch in strict blind mode (v3.6.1; 0 leaks across 988 prompt snapshots, 28 shards, and 1,511 rerun subagent tool calls; 0/200 raw source reads across all 48 kept v3.6 W4A transcripts). Strictly standard Lean axioms {propext, Classical.choice, Quot.sound} across all 672 proofs (0 sorry/admit/axiom/native_decide/metaprogramming). Uses the open-source b3e-math v3.6.1 6-pillar closed-loop harness (PROVE_LAW sha256=73d9bb5359a2, Lean 4.33.1 pitfall card sha256=7f0a89e8ef03, static 792-token universal mathematics prior x4s_catcore_prior.md sha256=2652bcbe8a16 with zero benchmark IDs or retrieval) across pure public APIs (DeepSeek V4 Flash/Pro closed 332/672 [49.4%, 279/672 zero-Gemini solo]; Gemini 4 Neon closed 324/672 [48.2%]; Gemini 4 Carbon invoked on only 16/672 [2.4%]). Automated + full manual answer-faithfulness audit over all 346/346 placeholders (175 exact normalized matches, 171 verified equivalent closed forms, 0 trivializations; 243/526 kept v3.6 proofs also dual-kernel verified by raisin-lean v0.8.2 with 0 kernel_rejected). Agent harness code is public; the complete 672-proof bundle (including all 146 stripped prompt snapshots and full 672-task cleanliness audit) was shared privately with PutnamBench maintainers."
+    },
+    "Claude Opus 5.6 + Sonnet 5.6 (House of Vibe)": {
+        "link": "https://research.houseofvibe.ai/putnambench-rocq/",
+        "date-added": "2026-12-26",
+        "open-data": "NONE",
+        "num-solved": {
+            "coq-wsolution": 412
+        },
+        "score-notes": {
+            "coq-wsolution": "317 original + 95 corrected"
+        },
+        "size": 0,
+        "condensed-compute-budget": "~11 hours, 5.7M output tokens",
+        "note": "Will Mitchell (House of Vibe) reports that Claude proved 317 Rocq statements unchanged from 5fb50bb and 95 corrected statements. The maintainers independently verified all 412 proofs with Coq 8.18.0 and coqchk. Reported usage includes statement corrections and verification on a flat-rate Claude subscription."
     }
 }
