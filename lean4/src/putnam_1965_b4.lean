@@ -15,7 +15,7 @@ theorem putnam_1965_b4
     (n : ℕ)
     (hn : 0 < n) :
     let ⟨⟨p, q⟩, ⟨s, g⟩⟩ := putnam_1965_b4_solution
-    (∀ x, v n x ≠ 0 → v (n + 1) x ≠ 0 → q (f n) x ≠ 0 → f (n + 1) x = p (f n) x / q (f n) x) ∧
+    (∀ x, v n x ≠ 0 → v (n + 1) x ≠ 0 → q (f n) x ≠ 0 ∧ f (n + 1) x = p (f n) x / q (f n) x) ∧
     s = {x | ∃ l, Tendsto (fun n ↦ f n x) atTop (𝓝 l)} ∧
     ∀ x ∈ s, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x)) :=
   sorry
